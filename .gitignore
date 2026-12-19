@@ -1,0 +1,12 @@
+.venv/
+models/
+data/
+__pycache__/
+*.pyc
+docs/STUDY_NOTES.md
+samples/benchmark-raw.json
+
+# Not redistributed: made from non-commercial actor recordings or under revenue-capped licences.
+samples/pocket_actor_*
+samples/chatterbox_*
+samples/kittentts2_*

@@ -1,0 +1,62 @@
+{
+ "actor_f neutral": {
+  "pitch_hz": 154.0,
+  "pitch_range_st": 5.5,
+  "level_db": -17.0,
+  "speech_s": 2.95
+ },
+ "actor_f joy": {
+  "pitch_hz": 177.0,
+  "pitch_range_st": 8.4,
+  "level_db": -20.9,
+  "speech_s": 3.63
+ },
+ "actor_f sadness": {
+  "pitch_hz": 156.0,
+  "pitch_range_st": 3.0,
+  "level_db": -18.3,
+  "speech_s": 3.5
+ },
+ "actor_f anger": {
+  "pitch_hz": 173.0,
+  "pitch_range_st": 3.9,
+  "level_db": -24.3,
+  "speech_s": 3.54
+ },
+ "actor_f fear": {
+  "pitch_hz": 171.0,
+  "pitch_range_st": 13.9,
+  "level_db": -18.7,
+  "speech_s": 3.46
+ },
+ "actor_m neutral": {
+  "pitch_hz": 93.0,
+  "pitch_range_st": 4.7,
+  "level_db": -23.1,
+  "speech_s": 2.35
+ },
+ "actor_m joy": {
+  "pitch_hz": 138.0,
+  "pitch_range_st": 7.2,
+  "level_db": -16.4,
+  "speech_s": 2.22
+ },
+ "actor_m sadness": {
+  "pitch_hz": 95.0,
+  "pitch_range_st": 4.9,
+  "level_db": -20.2,
+  "speech_s": 2.75
+ },
+ "actor_m anger": {
+  "pitch_hz": 273.0,
+  "pitch_range_st": 5.9,
+  "level_db": -19.7,
+  "speech_s": 1.94
+ },
+ "actor_m fear": {
+  "pitch_hz": 131.0,
+  "pitch_range_st": 6.8,
+  "level_db": -21.8,
+  "speech_s": 2.04
+ }
+}

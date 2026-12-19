@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="token" content="__TOKEN__">
+<title>Narratune</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <button id="drawer" class="icon only-narrow" aria-label="Show playlist">&#9776;</button>
+  <div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10"/><circle cx="10" cy="16" r="2.6" fill="none" stroke-width="2.4"/><path class="ripple" d="M16 11c2.6 2.8 2.6 7.2 0 10" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="ripple outer" d="M21 7.5c4.6 5 4.6 12 0 17" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>Narratune</div>
+  <form id="add-form">
+    <input id="url" type="text" inputmode="url" placeholder="Paste one or more web addresses&hellip;" aria-label="Web addresses">
+    <button class="pill accent">Add</button>
+    <label class="pill" tabindex="0" id="file-label">Open files<input id="files" type="file" multiple hidden
+      accept=".pdf,.docx,.epub,.txt,.md,.markdown,.html,.htm"></label>
+  </form>
+  <button id="voice-btn" class="icon only-narrow" aria-label="Voice settings" aria-expanded="false">&#9881;&#xFE0E;</button>
+  <button id="theme-btn" class="icon" aria-label="Theme">&#9680;</button>
+  <button id="dict-btn" class="icon" aria-label="Pronunciation dictionary" title="Pronunciation dictionary">Aa</button>
+  <button id="help-btn" class="icon" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+</header>
+
+<main>
+  <aside id="playlist-panel">
+    <div class="panel-head">
+      <h2>Playlist <small id="total-time"></small></h2>
+      <button id="clear" class="link">Clear all</button>
+    </div>
+    <ol id="playlist" aria-label="Playlist"></ol>
+    <p id="empty" class="hint">Nothing queued yet. Paste a link, open files, or drop them anywhere on this page.</p>
+  </aside>
+
+  <section id="reader">
+    <div id="now">
+      <div id="disc" aria-hidden="true"><span></span></div>
+      <div class="now-text">
+        <h1 id="title">Your reading, on air</h1>
+        <p id="subtitle">Everything is synthesized on this computer.</p>
+        <div class="now-tools">
+          <span id="mood-badge" class="badge" hidden></span>
+          <select id="chapter" aria-label="Chapter" hidden></select>
+          <select id="bookmarks" aria-label="Bookmarks" hidden></select>
+          <button id="bookmark" class="pill" hidden title="Bookmark this sentence (B)">Bookmark</button>
+          <button id="export" class="pill" hidden title="Render the whole item to an MP3">Render to MP3</button>
+        </div>
+        <div id="jobs" aria-live="polite"></div>
+      </div>
+    </div>
+    <div id="text" tabindex="0" aria-label="Text being read. Click a sentence to jump to it."></div>
+  </section>
+
+  <aside id="voice-panel">
+    <h2>Voice</h2>
+    <label>Engine <select id="engine"></select></label>
+    <label>Speaker <select id="voice"></select></label>
+    <label class="switch"><input id="emotions" type="checkbox" checked><span></span> Play with emotions (E)</label>
+    <p id="engine-note" class="hint"></p>
+    <label>Mood <select id="mood"></select></label>
+    <label>Intensity <input id="strength" type="range" min="0" max="2" step="0.25" value="1"></label>
+    <h2>Playback</h2>
+    <label class="switch"><input id="advance" type="checkbox" checked><span></span> Play next item automatically</label>
+    <label>Sleep timer
+      <select id="sleep">
+        <option value="0">Off</option><option value="15">15 minutes</option><option value="30">30 minutes</option>
+        <option value="60">60 minutes</option><option value="chapter">End of chapter</option>
+      </select>
+    </label>
+    <p id="sleep-left" class="hint"></p>
+  </aside>
+</main>
+
+<footer>
+  <div class="seek">
+    <span id="elapsed">0:00</span>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+    <span id="duration">0:00</span>
+  </div>
+  <div class="controls">
+    <div class="group">
+      <button id="shuffle" class="icon toggle" aria-pressed="false" title="Shuffle (S)">&#8644;</button>
+      <button id="loop" class="icon toggle" title="Loop (L)">&#8635;<sup></sup></button>
+    </div>
+    <div class="group transport">
+      <button id="prev" class="icon" aria-label="Previous item (P)" title="Previous item (P)">&#9198;&#xFE0E;</button>
+      <button id="prev-s" class="icon" aria-label="Previous sentence (Shift+Left)" title="Previous sentence (Shift+Left)">&#8249;</button>
+      <button id="back" class="icon small" aria-label="Back 15 seconds (Left)" title="Back 15 seconds">&minus;15</button>
+      <button id="play" aria-label="Play">&#9654;&#xFE0E;</button>
+      <button id="fwd" class="icon small" aria-label="Forward 15 seconds (Right)" title="Forward 15 seconds">+15</button>
+      <button id="next-s" class="icon" aria-label="Next sentence (Shift+Right)" title="Next sentence (Shift+Right)">&#8250;</button>
+      <button id="next" class="icon" aria-label="Next item (N)" title="Next item (N)">&#9197;&#xFE0E;</button>
+    </div>
+    <div class="group">
+      <label class="inline">Speed
+        <select id="rate">
+          <option>0.75</option><option>0.9</option><option selected value="1">1.0</option><option>1.1</option>
+          <option>1.25</option><option>1.5</option><option>1.75</option><option>2</option><option>2.5</option><option>3</option>
+        </select>
+      </label>
+      <label class="inline">Vol <input id="volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume"></label>
+    </div>
+  </div>
+</footer>
+
+<div id="drop" hidden><p>Drop to add to your playlist</p></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="help">
+  <h2>Keyboard shortcuts</h2>
+  <dl>
+    <dt>Space</dt><dd>Play or pause</dd><dt>Left / Right</dt><dd>15 seconds</dd>
+    <dt>Shift + Left / Right</dt><dd>Sentence</dd><dt>P / N</dt><dd>Previous or next item</dd>
+    <dt>Up / Down</dt><dd>Volume</dd><dt>[ / ]</dt><dd>Slower or faster</dd>
+    <dt>L</dt><dd>Loop off, all, one</dd><dt>S</dt><dd>Shuffle</dd><dt>E</dt><dd>Emotions on or off</dd>
+    <dt>B</dt><dd>Bookmark</dd><dt>M</dt><dd>Mute</dd>
+  </dl>
+  <form method="dialog"><button class="pill accent">Close</button></form>
+</dialog>
+
+<dialog id="dict">
+  <h2>Pronunciation dictionary</h2>
+  <p class="hint">One per line: <code>word = how to say it</code>. For example <code>SQL = sequel</code>.</p>
+  <textarea id="dict-text" rows="10" aria-label="Dictionary entries"></textarea>
+  <form method="dialog"><button class="pill">Cancel</button> <button class="pill accent" value="save">Save</button></form>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>

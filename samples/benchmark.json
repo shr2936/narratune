@@ -1,0 +1,42 @@
+[
+ {
+  "engine": "kokoro",
+  "load_s": 3.9,
+  "rtf": 1.49,
+  "audio_s": 13.3,
+  "peak_ram_mb": 611,
+  "python_base_mb": 133,
+  "threads": 4,
+  "cpu_load_pct_before": 54.4
+ },
+ {
+  "engine": "supertonic",
+  "load_s": 2.6,
+  "rtf": 0.74,
+  "audio_s": 16.4,
+  "peak_ram_mb": 593,
+  "python_base_mb": 132,
+  "threads": 4,
+  "cpu_load_pct_before": 55.1
+ },
+ {
+  "engine": "pocket",
+  "load_s": 2.6,
+  "rtf": 0.95,
+  "audio_s": 14.8,
+  "peak_ram_mb": 800,
+  "python_base_mb": 132,
+  "threads": 4,
+  "cpu_load_pct_before": 54.5
+ },
+ {
+  "engine": "chatterbox",
+  "load_s": 16.3,
+  "rtf": 4.85,
+  "audio_s": 12.5,
+  "peak_ram_mb": 956,
+  "python_base_mb": 133,
+  "threads": 4,
+  "cpu_load_pct_before": 56.5
+ }
+]
