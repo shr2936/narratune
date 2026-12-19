@@ -1,0 +1,18 @@
+{
+  "title": "Narratune",
+  "domain": "Local AI application",
+  "repo": "narratune",
+  "summary": "Listens to web pages and files as a playlist, using speech models that run on your own computer.",
+  "highlights": [
+    "Web pages, PDF, Word, EPUB, text, Markdown and HTML",
+    "Read-along highlighting, speed, loop, bookmarks, sleep timer and MP3 export",
+    "Benchmarks several voice engines on a laptop CPU with no GPU"
+  ],
+  "stack": [
+    "Python",
+    "ONNX Runtime",
+    "JavaScript",
+    "Playwright"
+  ],
+  "image": "docs/images/player-light.png"
+}
